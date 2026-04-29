@@ -1,0 +1,308 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0d120e;
+  color: #e8e4d8;
+  font-weight: 300;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.tp {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(13, 18, 14, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2a3d2e;
+}
+nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+nav .logo .line {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: #c9a84c;
+  opacity: 0.7;
+}
+nav .logo .txtlog {
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.18rem;
+  color: #c9a84c;
+}
+nav .cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #9da898;
+  font-size: 0.82rem;
+  letter-spacing: 0.08rem;
+  transition: color 0.3s;
+  padding: 8px 18px;
+  border: 1px solid #2a3d2e;
+  border-radius: 4px;
+  position: relative;
+}
+nav .cart:hover {
+  color: #c9a84c;
+  border-color: #2a3d2e;
+}
+nav .cart .cartcount {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #c9a84c;
+  color: #0d120e;
+  font-size: 0.68rem;
+  font-weight: 500;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+header {
+  position: relative;
+  padding: 80px 48px 60px;
+  border-bottom: 1px solid #2a3d2e;
+  overflow: hidden;
+  background: linear-gradient(rgba(45, 106, 79, 0.12) 0%, transparent 70%);
+}
+header .inheader {
+  position: relative;
+  z-index: 2;
+}
+header .inheader .menu {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #f5f0e8;
+  margin-bottom: 16px;
+}
+header .inheader .belowhead {
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+header .inheader .belowhead .circle {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  box-shadow: inset 0 0 80px rgba(201, 168, 76, 0.04);
+  animation: spin1 15s linear infinite;
+  position: relative;
+}
+header .inheader .belowhead .circle::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border-radius: 1px solid rgba(201, 168, 76, 0.06);
+  animation: spin1 18s linear infinite reverse;
+}
+
+@keyframes spin1 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transition: rotate(360deg);
+  }
+}
+main {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 10px;
+  min-height: 150px;
+}
+main .as1 {
+  padding: 36px 28px;
+  border-right: 1px solid #2a3d2e;
+  background: #111810;
+  position: sticky;
+  top: 65px;
+  height: -moz-fit-content;
+  height: fit-content;
+  min-height: 90px;
+}
+main .as1 .inas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+main .as1 .inas .filtertext {
+  font-size: 0.68rem;
+  letter-spacing: 0.22rem;
+  text-transform: uppercase;
+  color: #9da898;
+}
+main .fig {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #2a3d2e;
+}
+main .fig .fl {
+  font-size: 0.72rem;
+  letter-spacing: 0.14rem;
+  color: #c9a84c;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+main .fig .cat1 {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.labtext {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 14px;
+  padding: 6px 0;
+}
+.labtext:last-child {
+  margin-bottom: 0;
+}
+.labtext .toggltog {
+  position: relative;
+  width: 36px;
+  height: 20px;
+}
+.labtext .toggltog input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.labtext .toggltog input:checked + .slidtog {
+  background: gold;
+}
+.labtext .toggltog input:checked + .slidtog::before {
+  transform: translateX(16px);
+}
+.labtext .toggltog .slidtog {
+  position: absolute;
+  inset: 0;
+  background: gray;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+.labtext .toggltog .slidtog::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+}
+
+section {
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  align-content: start;
+}
+section .card {
+  background: #111810;
+  border: 1px solid #2a3d2e;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+section .card:hover {
+  border-color: #c9a84c;
+}
+section .card img {
+  width: 100%;
+  height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+section .card h3 {
+  font-size: 15.95px;
+  font-weight: 400;
+  color: #f5f0e8;
+  padding: 14px 16px 6px;
+}
+section .card p {
+  font-size: 15.85px;
+  color: #c9a84c;
+  padding: 0 16px 16px;
+}
+section .card p .circle {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  margin-right: 5px;
+}
+section .card p .circle .red {
+  background-color: red;
+  border: none;
+}
+section .card p .circle .green {
+  background-color: green;
+  border: none;
+}
+section .loader {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 80px;
+  color: #9da898;
+  font-size: 15.85px;
+  letter-spacing: 15.1px;
+}
+section .loader .spin {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #2a3d2e;
+  border-top-color: #c9a84c;
+  border-radius: 50%;
+  animation: spinload 0.9s linear infinite;
+}
+
+@keyframes spinload {
+  to {
+    transform: rotate(360deg);
+  }
+}/*# sourceMappingURL=style.css.map */

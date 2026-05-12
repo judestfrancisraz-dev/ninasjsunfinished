@@ -1,0 +1,850 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+$bgcolour:   #0d120e;
+$bgcolour2:  #111810;
+$coloursurf: #16201a;
+$coloursurf2:#1c2b20;
+$bordclr:    #2a3d2e;
+$clrgold:    #c9a84c;
+$clrgold2:   #e8c87a;
+$greencolor: #2d6a4f;
+$greencolor2:#3a8a65;
+$text:       #e8e4d8;
+$text2:      #9da898;
+$whitecolor: #f5f0e8;
+$radius:     4px;
+
+@mixin label-caps {
+    font-size: 0.65rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+}
+
+
+
+body {
+    background-color: $bgcolour;
+    color: $text;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.tp {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    opacity: 0.035;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(13, 18, 14, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid $bordclr;
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .line {
+            display: block;
+            width: 36px;
+            height: 1px;
+            background: $clrgold;
+            opacity: 0.6;
+        }
+
+        .txtlog {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 400;
+            letter-spacing: 0.28rem;
+            color: $clrgold;
+            text-transform: uppercase;
+        }
+    }
+
+    .cart {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: $text2;
+        font-size: 0.78rem;
+        letter-spacing: 0.12rem;
+        text-transform: uppercase;
+        transition: color 0.25s, border-color 0.25s, background 0.25s;
+        padding: 9px 20px;
+        border: 1px solid $bordclr;
+        border-radius: $radius;
+        position: relative;
+
+        &:hover {
+            color: $bgcolour;
+            border-color: $clrgold;
+            background: $clrgold;
+
+            .cartcount {
+                background: $bgcolour;
+                color: $clrgold;
+            }
+        }
+
+        .carttext {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cartcount {
+            position: absolute;
+            top: -9px;
+            right: -9px;
+            background: $clrgold;
+            color: $bgcolour;
+            font-size: 0.62rem;
+            font-weight: 500;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            z-index: 2;
+            transition: background 0.25s, color 0.25s;
+        }
+    }
+}
+
+header {
+    position: relative;
+    padding: 90px 48px 70px;
+    border-bottom: 1px solid $bordclr;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba($greencolor, 0.14) 0%, transparent 60%);
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba($clrgold, 0.04) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .inheader {
+        position: relative;
+        z-index: 2;
+
+        .menu {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 6.5vw, 5.5rem);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.05;
+            color: $whitecolor;
+            letter-spacing: 0.02em;
+
+            span {
+                color: $clrgold;
+                font-style: normal;
+            }
+        }
+    }
+
+    .belowhead {
+        position: absolute;
+        right: -60px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1;
+
+        .circle {
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            border: 1px solid rgba($clrgold, 0.12);
+            box-shadow: inset 0 0 100px rgba($clrgold, 0.04);
+            animation: spin1 20s linear infinite;
+            position: relative;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 28px;
+                border-radius: 50%;
+                border: 1px solid rgba($clrgold, 0.07);
+                animation: spin1 14s linear infinite reverse;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 56px;
+                border-radius: 50%;
+                border: 1px dashed rgba($clrgold, 0.05);
+            }
+        }
+    }
+}
+
+@keyframes spin1 {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+main {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 150px;
+
+    .as1 {
+        padding: 36px 28px;
+        border-right: 1px solid $bordclr;
+        background: $bgcolour2;
+        position: sticky;
+        top: 65px;
+        height: fit-content;
+        min-height: 90px;
+
+        .inas {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 32px;
+
+            .filtertext {
+                @include label-caps;
+                color: $text2;
+            }
+        }
+    }
+
+    .fig {
+        margin-bottom: 28px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid $bordclr;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .fl {
+            @include label-caps;
+            color: $clrgold;
+            margin-bottom: 14px;
+            opacity: 0.85;
+        }
+
+        .cat1 {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            button {
+                background: transparent;
+                border: none;
+                color: $text2;
+                font-family: 'Jost', sans-serif;
+                font-size: 0.78rem;
+                font-weight: 300;
+                letter-spacing: 0.06rem;
+                text-align: left;
+                padding: 8px 12px;
+                border-radius: $radius;
+                cursor: pointer;
+                transition: background 0.2s, color 0.2s, border-left 0.2s;
+                border-left: 2px solid transparent;
+
+                &::before {
+                    content: '—';
+                    color: $clrgold;
+                    opacity: 0;
+                    margin-right: 8px;
+                    font-size: 0.62rem;
+                    transition: opacity 0.2s;
+                }
+
+                &:hover {
+                    background: $coloursurf;
+                    color: $whitecolor;
+
+                    &::before { opacity: 1; }
+                }
+
+                &.active {
+                    background: rgba($clrgold, 0.08);
+                    color: $clrgold;
+                    border-left-color: $clrgold;
+
+                    &::before { opacity: 1; }
+                }
+            }
+        }
+        .spice-range {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            height: 3px;
+            border-radius: 2px;
+            background: $coloursurf2;
+            outline: none;
+            cursor: pointer;
+            margin: 10px 0;
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                background: $clrgold;
+                cursor: pointer;
+                border: 2px solid $bgcolour;
+                transition: box-shadow 0.2s;
+
+                &:hover {
+                    box-shadow: 0 0 8px rgba($clrgold, 0.5);
+                }
+            }
+
+            &::-moz-range-thumb {
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                background: $clrgold;
+                border: 2px solid $bgcolour;
+                cursor: pointer;
+            }
+        }
+
+        .spice-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+
+            span {
+                font-size: 0.6rem;
+                color: $text2;
+                letter-spacing: 0.04rem;
+                text-align: center;
+                flex: 1;
+            }
+        }
+
+        .filter-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+
+            span {
+                @include label-caps;
+                color: $clrgold;
+                opacity: 0.85;
+            }
+
+            .spice-value {
+                font-size: 0.68rem;
+                color: $text2;
+                letter-spacing: 0.06rem;
+            }
+        }
+    }
+}
+
+.labtext {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 12px;
+    padding: 6px 0;
+
+    &:last-child { margin-bottom: 0; }
+
+    &:hover .txttog { color: $whitecolor; }
+
+    .txttog {
+        font-size: 0.78rem;
+        letter-spacing: 0.08rem;
+        color: $text2;
+        transition: color 0.2s;
+    }
+
+    .toggltog {
+        position: relative;
+        width: 38px;
+        height: 21px;
+
+        input {
+            opacity: 0;
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+
+            &:checked + .slidtog {
+                background: rgba($clrgold, 0.2);
+                border-color: $clrgold;
+
+                &::before {
+                    transform: translateX(16px);
+                    background: $clrgold;
+                }
+            }
+        }
+
+        .slidtog {
+            position: absolute;
+            inset: 0;
+            background: $coloursurf2;
+            border-radius: 20px;
+            border: 1px solid $bordclr;
+            transition: background 0.25s, border-color 0.25s;
+
+            &::before {
+                content: '';
+                position: absolute;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                background: $text2;
+                top: 3px;
+                left: 3px;
+                transition: transform 0.25s, background 0.25s;
+            }
+        }
+    }
+}
+
+.reset {
+    margin-top: 8px;
+    width: 100%;
+    padding: 10px 0;
+    background: transparent;
+    border: 1px solid $bordclr;
+    border-radius: $radius;
+    color: $text2;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+
+    &:hover {
+        border-color: $clrgold;
+        color: $clrgold;
+        background: rgba($clrgold, 0.05);
+    }
+}
+
+section {
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 24px;
+    align-content: start;
+
+    .card {
+        background: $bgcolour2;
+        border: 1px solid $bordclr;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+
+        &:hover {
+            border-color: $clrgold;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba($clrgold, 0.1);
+
+            img { transform: scale(1.04); }
+        }
+
+        img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 6px;
+        }
+
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: $whitecolor;
+            line-height: 1.3;
+            padding: 14px 16px 0;
+        }
+
+        p {
+            font-size: 0.75rem;
+            color: $text2;
+            padding: 0 16px;
+            letter-spacing: 0.04rem;
+
+            &.price {
+                font-size: 0.92rem;
+                color: $clrgold;
+                font-weight: 400;
+                padding-bottom: 4px;
+            }
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 0 16px 4px;
+        }
+
+        .card-add-btn {
+            padding: 0 16px 16px;
+            margin-top: auto;
+
+            button {
+                width: 100%;
+                padding: 9px 0;
+                background: transparent;
+                border: 1px solid $bordclr;
+                border-radius: $radius;
+                color: $text2;
+                font-family: 'Jost', sans-serif;
+                font-size: 0.7rem;
+                letter-spacing: 0.15rem;
+                text-transform: uppercase;
+                cursor: pointer;
+                transition: background 0.25s, color 0.25s, border-color 0.25s;
+
+                &:hover {
+                    background: $clrgold;
+                    border-color: $clrgold;
+                    color: $bgcolour;
+                }
+            }
+        }
+    }
+
+    .loader {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 100px;
+        color: $text2;
+        font-size: 0.72rem;
+        letter-spacing: 0.2rem;
+        text-transform: uppercase;
+
+        .spin {
+            width: 30px;
+            height: 30px;
+            border: 2px solid $bordclr;
+            border-top-color: $clrgold;
+            border-radius: 50%;
+            animation: spinload 0.85s linear infinite;
+        }
+    }
+}
+
+.badge {
+    font-size: 0.58rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid;
+
+    &-veg  { 
+        color: $greencolor2;  
+        border-color: $greencolor;  
+        background: rgba($greencolor, 0.1); 
+    }
+    &-meat {
+        color: #c06a3a; 
+        border-color: #8a4a25;      
+        background: rgba(138, 74, 37, 0.1); 
+    }
+    &-nut  { 
+        color: #b8960a;       
+        border-color: #8a6f00;      
+        background: rgba(138, 111, 0, 0.08); 
+    }
+    &-spice{ 
+        color: #c05050;       
+        border-color: #8a3030;      
+        background: rgba(138, 48, 48, 0.08); 
+    }
+}
+
+@keyframes spinload {
+    to {
+    transform: rotate(360deg); 
+        }
+}
+
+footer {
+    padding: 32px 48px;
+    border-top: 1px solid $bordclr;
+    text-align: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.22rem;
+    text-transform: uppercase;
+    color: $text2;
+}
+
+.cartmain{
+    max-width: 860px;
+    margin: 60px auto;
+    padding: 0 32px;
+
+    .carth2{
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        font-weight: 300;
+        font-style: italic;
+        color: $whitecolor;
+        margin-bottom: 8px;
+    }
+
+    .cart-page-subtitle {
+        @include label-caps;
+        color: $text2;
+        margin-bottom: 48px;
+    }
+
+    .cart-divider {
+        height: 1px;
+        background: $bordclr;
+        margin-bottom: 36px;
+    }
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 100px 0;
+
+    .cartcempty {
+        font-size: 2.5rem;
+        margin-bottom: 18px;
+        opacity: 0.35;
+    }
+
+    p {
+        @include label-caps;
+        color: $text2;
+        margin-bottom: 28px;
+    }
+}
+
+.menubtn {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1px solid $bordclr;
+    border-radius: $radius;
+    color: $text2;
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.18rem;
+    text-transform: uppercase;
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+
+    &:hover {
+        border-color: $clrgold;
+        color: $clrgold;
+        background: rgba($clrgold, 0.05);
+    }
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.cartitem {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid $bordclr;
+
+    &:first-child { 
+        border-top: 1px solid $bordclr; 
+    }
+
+    img {
+        width: 90px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: $radius;
+        display: block;
+    }
+
+    .cartinf {
+        h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: $whitecolor;
+            margin-bottom: 4px;
+        }
+
+        p {
+            font-size: 0.72rem;
+            color: $text2;
+            letter-spacing: 0.06rem;
+        }
+    }
+
+    .cartitemcntr{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+
+        .itemprice {
+            font-size: 1rem;
+            color: $clrgold;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+    }
+}
+
+.crtcntr {
+    display: flex;
+    align-items: center;
+    border: 1px solid $bordclr;
+    border-radius: $radius;
+    overflow: hidden;
+
+    .crtbtn {
+        background: transparent;
+        border: none;
+        color: $text2;
+        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Jost', sans-serif;
+
+        &:hover {
+            background: $coloursurf2;
+            color: $clrgold;
+        }
+    }
+
+    .cntrnumb{
+        min-width: 28px;
+        text-align: center;
+        font-size: 0.8rem;
+        color: $text;
+        border-left: 1px solid $bordclr;
+        border-right: 1px solid $bordclr;
+        padding: 0 4px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: $text2;
+    font-size: 0.62rem;
+    letter-spacing: 0.14rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Jost', sans-serif;
+    transition: color 0.2s;
+
+    &:hover { 
+        color: #c05050; 
+    }
+}
+
+.cart-summary {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+
+    .cart-summary-row {
+        display: flex;
+        gap: 40px;
+        align-items: baseline;
+
+        span:first-child {
+            @include label-caps;
+            color: $text2;
+        }
+
+        span:last-child {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: $clrgold;
+            font-weight: 400;
+        }
+    }
+}
+
+.checkoutbtn {
+    padding: 14px 48px;
+    background: $clrgold;
+    border: none;
+    border-radius: $radius;
+    color: $bgcolour;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, box-shadow 0.25s;
+
+    &:hover {
+        background: $clrgold2;
+        box-shadow: 0 6px 24px rgba($clrgold, 0.25);
+    }
+}

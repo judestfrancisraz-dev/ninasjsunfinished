@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="tp"></div>
+
+    <nav>
+        <div class="logo">
+            <span class="line"></span>
+            <h1 class="txtlog">RESTAURANT</h1>
+            <span class="line"></span>
+        </div>
+
+        <a href="caaaaaart.html" class="cart">
+            <span class="carttext">კალათა</span>
+            <span class="cartcount" id="cartcount">0</span>
+        </a>
+    </nav>
+
+    <header>
+        <div class="inheader">
+            <h2 class="menu">Our Menu</h2>
+        </div>
+
+        <div class="belowhead">
+            <div class="circle"></div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="as1">
+            <div class="inas">
+                <p class="filtertext">ფილტრი</p>
+            </div>
+
+            <div class="fig">
+                <p class="fl">კატეგორია</p>
+                <div class="cat1" id="cat1">
+                    <button id="salads">Salads</button>
+                    <button id="soups">Soups</button>
+                    <button id="chicken">Chicken-Dishes</button>
+                    <button id="beef">Beef-Dishes</button>
+                    <button id="seafood">Seafood-Dishes</button>
+                    <button id="vegetable">Vegetable</button>
+                    <button id="bits">Bits&Bites</button>
+                    <button id="ontheside">On-The-Side</button>
+                </div>
+            </div>
+            <!-- <div class="fig">
+                <p class="fl">კატეგორია</p>
+                <div class="cat1" id="cat1">
+                    <button id="bits">Bits&Bites</button>
+                    <button id="ontheside">On-The-Side</button>
+                </div>
+            </div> -->
+            <div class="filters">
+    <div class="fig">
+        <label class="labtext">
+            <span class="txttog">ვეგეტარიანული</span>
+            <div class="toggltog">
+                <input type="checkbox" id="vegcheck">
+                <span class="slidtog"></span>
+            </div>
+        </label>
+    </div>
+
+    <div class="fig">
+        <label class="labtext">
+            <span class="txttog">თხილით</span>
+            <div class="toggltog">
+                <input type="checkbox" id="nutcheck">
+                <span class="slidtog"></span>
+            </div>
+        </label>
+    </div>
+
+    <div class="fig">
+                <label class="filter-label">
+                    <span>
+                        სიცხარე
+                    </span>
+                    <span class="spice-value" id="spiceValue">
+                        ნებისმიერი
+                    </span>
+                </label>
+                <input type="range" min="-1" max="4" value="-1" step="1"
+                class="spice-range" id="spiceRange">
+                <div class="spice-markers">
+                    <span>
+                        ...
+                    </span>
+                    <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                </div>
+            </div>
+
+
+    <div class="fig">
+        
+    </div>
+
+            <button class="reset" id="reset">reseti</button>
+            </div>
+        </aside>
+
+        <section>
+            <div class="loader" id="loader">
+                <div class="spin"></div>
+                <p>იტვირთვება...</p>
+            </div>
+        </section>
+    </main>
+    <div id="stats"></div>
+<section id="menusection"></section>
+ 
+    <footer>
+        <p>RESTAURANT 2026</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
